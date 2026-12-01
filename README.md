@@ -1,24 +1,15 @@
 # Bottom-up messaging
 
-A message thread is tied to one job. Sending a message creates one row for the sender and one for the other person, and every row that shares that job and those two people is the thread. The thread runs Message, Chat, Project, Photos, Finish, Review, Discover. The message path carries the listing, so the conversation stays on that record.
+A thread is one job and two people. Each send is a row. Every row with that job and that pair is the thread. The steps are Message, Chat, Project, Photos, Finish, Review, Discover. The path keeps `listing=` so the chat stays on the job you opened.
 
-Part of [Little Works](https://little-works.com). This repository is a small sample of that product. It is not the production service.
+From [Little Works](https://little-works.com). This repo is just that pattern.
 
-## Run the sample
-
-Node.js 22 or newer. From this directory:
+Node 22 or newer:
 
 ```
 npm run demo
 ```
 
-No install. The demo uses the names Alex, Jordan, and Sam and two made-up jobs.
+Alex and Jordan trade two notes on a porch job. A third note is a different job and stays out of the porch thread. The printout is `porch thread: 2 notes`, next step `Project`, and `/message?listing=job-porch`.
 
-You should see a porch thread of 2 notes, the other job left out, the next step Project, and a path `/message?listing=job-porch`.
-
-## Files
-
-- `src/thread.ts` — send a row, then collect the rows for one job and one pair.
-- `src/cycle.ts` — the next step that is not done yet.
-- `src/listing.ts` — the message path keeps the listing id.
-- `src/demo.ts` — runs that pass.
+`src/thread.ts` builds the rows. `src/cycle.ts` picks the next step. `src/listing.ts` puts the listing on the path. `src/demo.ts` runs it.
